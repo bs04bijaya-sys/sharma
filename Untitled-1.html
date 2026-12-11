@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>久能山東照宮（くのうざんとうしょうぐう）：歴史・建築・文化的意義</title>
+  <style>
+    /* =========================================
+       基本リセット・全体背景デザイン
+       ========================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+      background-color: #e6dfd3;
+      background-image: 
+        radial-gradient(rgba(140, 35, 36, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(197, 155, 39, 0.08) 1px, #e6dfd3 0);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      color: #26211e;
+      line-height: 1.95;
+      padding: 40px 15px;
+    }
+
+    /* =========================================
+       2ページ（A4相当）コンテナ・二重枠デザイン
+       ========================================= */
+    .page-container {
+      max-width: 840px;
+      margin: 0 auto 45px auto;
+      background-color: #fffdf9;
+      padding: 60px 70px;
+      border: 3px solid #8c2324;
+      outline: 2px solid #c59b27;
+      outline-offset: -11px;
+      border-radius: 6px;
+      box-shadow: 0 18px 45px rgba(38, 25, 20, 0.16);
+      position: relative;
+      overflow: hidden;
+      animation: pageReveal 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .page-container::before,
+    .page-container::after {
+      content: "❖";
+      position: absolute;
+      color: #c59b27;
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+    .page-container::before {
+      top: 14px;
+      left: 16px;
+    }
+    .page-container::after {
+      top: 14px;
+      right: 16px;
+    }
+
+    /* =========================================
+       ヘッダー・タイトルデザイン
+       ========================================= */
+    header {
+      text-align: center;
+      margin-bottom: 34px;
+      padding-bottom: 22px;
+      border-bottom: 3px double #c59b27;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #8c2324, #b53334);
+      color: #fffdf9;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      padding: 4px 16px;
+      border-radius: 20px;
+      border: 1px solid #d4af37;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 8px rgba(140, 35, 36, 0.25);
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #7c1c1d;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+      text-shadow: 1px 1px 0px rgba(197, 155, 39, 0.3);
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #5c4f42;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      letter-spacing: 0.06em;
+    }
+
+    /* =========================================
+       写真フレーム＆アニメーション設定
+       ========================================= */
+    .hero-image {
+      text-align: center;
+      margin: 28px 0 38px 0;
+      padding: 14px;
+      background: linear-gradient(145deg, #fdfaf2, #f5eedc);
+      border: 2px solid #c59b27;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .hero-image:hover {
+      box-shadow: 0 15px 35px rgba(140, 35, 36, 0.22);
+    }
+
+    .image-wrapper {
+      position: relative;
+      overflow: hidden;
+      border-radius: 5px;
+      border: 3px solid #8c2324;
+      cursor: pointer;
+    }
+
+    /* 光沢シマー（キラッと光る）エフェクト */
+    .image-wrapper::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 248, 220, 0.45) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: skewX(-25deg);
+      animation: goldShine 6s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+      max-height: 460px;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto;
+      filter: contrast(1.06) saturate(1.08);
+      image-rendering: -webkit-optimize-contrast;
+      animation: kenBurns 16s ease-in-out infinite alternate;
+      transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease;
+    }
+
+    .image-wrapper:hover img {
+      animation-play-state: paused;
+      transform: scale(1.05);
+      filter: contrast(1.1) saturate(1.12) brightness(1.03);
+    }
+
+    .caption {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #7c1c1d;
+      margin-top: 12px;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .caption span {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #6b5e54;
+      background-color: #ede4cf;
+      padding: 2px 10px;
+      border-radius: 12px;
+    }
+
+    /* =========================================
+       見出し・本文・カードデザイン
+       ========================================= */
+    section {
+      margin-bottom: 28px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #7c1c1d;
+      border-left: 7px solid #8c2324;
+      border-bottom: 2px solid #d4af37;
+      padding: 8px 16px;
+      margin: 30px 0 16px 0;
+      background: linear-gradient(90deg, #faf1db 0%, #fffdf9 100%);
+      letter-spacing: 0.04em;
+      border-radius: 0 4px 4px 0;
+    }
+
+    p {
+      margin-bottom: 18px;
+      text-align: justify;
+      font-size: 1.03rem;
+    }
+
+    strong {
+      color: #8c2324;
+      font-weight: 800;
+      border-bottom: 2px solid rgba(197, 155, 39, 0.7);
+      padding-bottom: 1px;
+    }
+
+    ul {
+      list-style: none;
+      margin: 18px 0 24px 0;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 14px;
+      padding: 14px 18px 14px 22px;
+      background-color: #faf7f0;
+      border-left: 5px solid #c59b27;
+      border-top: 1px solid #e6dec8;
+      border-right: 1px solid #e6dec8;
+      border-bottom: 1px solid #e6dec8;
+      border-radius: 0 6px 6px 0;
+      font-size: 1.02rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    }
+
+    li:hover {
+      transform: translateX(6px);
+      background-color: #fdf9ef;
+      box-shadow: 0 4px 12px rgba(140, 35, 36, 0.08);
+      border-left-color: #8c2324;
+    }
+
+    .page-footer {
+      text-align: right;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #7c1c1d;
+      margin-top: 40px;
+      padding-top: 12px;
+      border-top: 2px solid #d4af37;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    }
+
+    /* =========================================
+       画像拡大モーダル（クリックでフル表示）
+       ========================================= */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 15, 12, 0.88);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .lightbox.active {
+      display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .lightbox img {
+      max-width: 92%;
+      max-height: 88vh;
+      border: 4px solid #c59b27;
+      border-radius: 6px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 22px;
+      right: 30px;
+      color: #fffdf9;
+      font-size: 2rem;
+      font-weight: bold;
+      cursor: pointer;
+      background: #8c2324;
+      width: 44px;
+      height: 44px;
+      line-height: 40px;
+      text-align: center;
+      border-radius: 50%;
+      border: 2px solid #c59b27;
+    }
+
+    /* =========================================
+       キーフレームアニメーション定義
+       ========================================= */
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes kenBurns {
+      0% {
+        transform: scale(1) translate(0, 0);
+      }
+      100% {
+        transform: scale(1.05) translate(-1%, -1%);
+      }
+    }
+
+    @keyframes goldShine {
+      0%, 70% {
+        left: -120%;
+      }
+      100% {
+        left: 160%;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* =========================================
+       印刷用スタイル（2ページ綺麗に分割）
+       ========================================= */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .page-container {
+        box-shadow: none;
+        margin: 0;
+        padding: 40px 50px;
+        page-break-after: always;
+        animation: none;
+      }
+      .page-container:last-child {
+        page-break-after: auto;
+      }
+      .hero-image img {
+        animation: none;
+      }
+      section {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .caption span {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page-container {
+        padding: 34px 22px;
+        outline-offset: -6px;
+      }
+      h1 {
+        font-size: 1.45rem;
+      }
+      h2 {
+        font-size: 1.18rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1ページ目 ==================== -->
+  <article class="page-container">
+    <header>
+      <div class="badge">国宝・国指定史跡</div>
+      <h1>久能山東照宮（くのうざんとうしょうぐう）</h1>
+      <p class="subtitle">― 歴史・建築・文化的意義に関する考察 ―</p>
+    </header>
+
+    <div class="hero-image">
+      <div class="image-wrapper" onclick="openLightbox()">
+        <img src="e5ac714c-9b43-46ef-8e59-a1452deb36ca.webp" alt="久能山東照宮 社殿">
+      </div>
+      <p class="caption">
+        ▲ 国宝に指定されている久能山東照宮の極彩色の社殿
+        <span>クリックで拡大</span>
+      </p>
+    </div>
+
+    <section>
+      <h2>1. はじめに</h2>
+      <p>
+        静岡県静岡市駿河区に位置する<strong>久能山東照宮（くのうざんとうしょうぐう）</strong>は、日本を代表する歴史ある神聖な神社です。緑豊かな久能山の山頂付近にあり、眼下には雄大な<strong>駿河湾（太平洋）</strong>が広がっています。<strong>1617年</strong>に創建されたこの神社は、戦国時代の乱世を終わらせ、江戸幕府を開いた名将・<strong>徳川家康公</strong>を御祭神として祀っており、日本の歴史、伝統建築、そして精神文化が融合した特別な場所として知られています。
+      </p>
+    </section>
+
+    <section>
+      <h2>2. 歴史的背景</h2>
+      <p>
+        徳川家康公は晩年を静岡の<strong>駿府城</strong>で過ごし、<strong>1616年（元和2年）</strong>に75歳でその生涯を閉じました。生前、家康公は「遺体は久能山に葬り、神として祀るように」という遺言を残しました。その遺命に基づき、2代将軍・<strong>徳川秀忠公</strong>の命によって1617年（元和3年）に壮麗な社殿が造営されました。
+      </p>
+      <p>
+        その後、家康公の御霊は栃木県の日光東照宮にも勧請（分祀）されましたが、久能山東照宮は<strong>全国にある東照宮の創祀（最初の東照宮）</strong>であり、家康公の最初の埋葬地として現在も厚く信仰されています。その高い歴史的価値から、境内全体が国の「史跡」に指定されており、本殿・石の間・拝殿は<strong>2010年に国宝</strong>に指定されました。
+      </p>
+    </section>
+
+    <div class="page-footer">1 / 2 ページ</div>
+  </article>
+
+  <!-- ==================== 2ページ目 ==================== -->
+  <article class="page-container">
+    <section>
+      <h2>3. 建築様式と芸術的特徴</h2>
+      <p>
+        久能山東照宮の社殿は、江戸時代初期の代表的な神社建築様式である<strong>「権現造（ごんげんづくり）」</strong>で建てられています。これは、神様を祀る<strong>「本殿」</strong>と参拝を行う<strong>「拝殿」</strong>を、<strong>「石の間」</strong>と呼ばれる低い床の建物でつないだ複合的な構造です。社殿の内外には、当時の最高峰の職人技術が結集されています。
+      </p>
+      <ul>
+        <li><strong>色彩と装飾：</strong> 柱や壁面には鮮やかな<strong>赤色の漆（うるし）塗り</strong>が施され、黒漆や金箔とのコントラストが荘厳で華麗な雰囲気を生み出しています。</li>
+        <li><strong>屋根と彫刻：</strong> <strong>緑青（ろくしょう）</strong>が美しい銅板葺きの屋根の下には、龍や鳳凰、獅子などの伝説上の生き物や、四季折々の草花をモチーフにした<strong>極彩色の精緻な彫刻</strong>がびっしりと施されています。</li>
+        <li><strong>1,159段の石段と日本平ロープウェイ：</strong> 参拝ルートとしては、駿河湾側の麓から「いちいちごくろうさん」と親しまれる<strong>1,159段の石段</strong>を登る表参道と、景勝地である<strong>日本平（にほんだいら）</strong>の山頂からロープウェイで空中散歩を楽しみながらアクセスする方法があります。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. 宗教的・文化的意義</h2>
+      <p>
+        神道において、徳川家康公は平和と安寧をもたらす神<strong>「東照大権現（とうしょうだいごんげん）」</strong>として崇敬されています。年間を通じて多くの参拝客や観光客が訪れ、合格祈願や厄除け、家内安全などを祈願します。
+      </p>
+      <p>
+        毎年2月17日・18日には<strong>「春の大祭」</strong>、そして家康公の命日である4月17日には最も重要な祭典<strong>「御例祭（ごれいさい）」</strong>が執り行われ、伝統的な神楽や舞が奉納されます。また、隣接する<strong>「久能山東照宮博物館」</strong>には、家康公をはじめとする歴代将軍ゆかりの甲冑（鎧・兜）、刀剣、古文書などの貴重な文化財が数多く収蔵・展示されています。
+      </p>
+    </section>
+
+    <section>
+      <h2>5. おわりに</h2>
+      <p>
+        久能山東照宮は、単なる観光名所や宗教施設にとどまらず、日本の平和の礎を築いた歴史と江戸文化の粋を今に伝える<strong>生きた遺産</strong>です。豊かな自然と駿河湾の絶景に抱かれた静謐な空間の中で、華麗な国宝建築と深い歴史に触れることは、訪れるすべての人々にとって忘れられない貴重な体験となるでしょう。
+      </p>
+    </section>
+
+    <div class="page-footer">2 / 2 ページ</div>
+  </article>
+
+  <!-- 画像拡大モーダル -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img src="e5ac714c-9b43-46ef-8e59-a1452deb36ca.webp" alt="久能山東照宮 社殿 拡大表示">
+  </div>
+
+  <script>
+    // スクロールに合わせて各セクションを滑らかに表示
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    sections.forEach(sec => observer.observe(sec));
+
+    // 写真クリックで拡大モーダル表示
+    function openLightbox() {
+      document.getElementById('lightbox').classList.add('active');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+  </script>
+
+</body>
+</html>
